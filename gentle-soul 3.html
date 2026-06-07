@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gentle Soul — QuietLightCraft</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: transparent; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .gs-wrap { padding: 1.25rem 1.5rem; max-width: 800px; margin: 0 auto; background: #C8C0E8; border-radius: 16px; }
+  .gs-brand { text-align: center; font-size: 11px; font-style: italic; color: #3C3489; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .gs-header { text-align: center; margin-bottom: 1.25rem; }
+  .gs-title { font-size: 20px; font-weight: 500; color: #26215C; margin-bottom: 3px; }
+  .gs-method { font-size: 11px; color: #26215C; opacity: 0.7; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .gs-sub { font-size: 12px; color: #3C3489; line-height: 1.4; }
+  .gs-progress { display: flex; gap: 5px; justify-content: center; margin-top: 8px; }
+  .gs-dot { width: 7px; height: 7px; border-radius: 50%; background: #AFA9EC; transition: background 0.3s; }
+  .gs-dot.done { background: #534AB7; }
+  .gs-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+  .gs-step { background: #EAE6F5; border: 0.5px solid #AFA9EC; border-radius: 10px; padding: 0.75rem; transition: all 0.3s; opacity: 0.5; }
+  .gs-step.active { border-color: #7F77DD; opacity: 1; }
+  .gs-step.done { background: #D8D2F0; border-color: #7F77DD; opacity: 1; }
+  .gs-step-header { display: flex; align-items: center; gap: 8px; margin-bottom: 0.5rem; }
+  .gs-number { width: 26px; height: 26px; border-radius: 50%; background: #CECBF6; border: 0.5px solid #AFA9EC; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #26215C; flex-shrink: 0; transition: all 0.3s; }
+  .gs-step.active .gs-number { background: #AFA9EC; border-color: #7F77DD; }
+  .gs-step.done .gs-number { background: #7F77DD; border-color: #534AB7; color: white; }
+  .gs-step-title { font-size: 13px; font-weight: 500; color: #26215C; }
+  .gs-step-prompt { font-size: 11px; color: #534AB7; line-height: 1.4; margin-bottom: 0.5rem; }
+  .gs-items { display: flex; flex-wrap: wrap; gap: 5px; }
+  .gs-item { display: flex; align-items: center; gap: 4px; background: #F5F3FC; border: 0.5px solid #CECBF6; border-radius: 6px; padding: 3px 8px; font-size: 11px; color: #3C3489; cursor: pointer; transition: all 0.2s; user-select: none; }
+  .gs-item:hover { border-color: #7F77DD; background: #EEEDFE; }
+  .gs-item.checked { background: #CECBF6; border-color: #7F77DD; color: #26215C; }
+  .gs-item i { font-size: 13px; }
+  .gs-garden { text-align: center; padding: 1rem; background: #EAE6F5; border-radius: 10px; border: 0.5px solid #AFA9EC; margin-top: 0.5rem; }
+  .gs-flowers { font-size: 24px; letter-spacing: 4px; margin-bottom: 0.5rem; min-height: 32px; }
+  .gs-message { font-size: 13px; color: #3C3489; line-height: 1.5; min-height: 20px; }
+  .gs-reset { margin-top: 0.5rem; font-size: 12px; color: #534AB7; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="gs-wrap">
+  <div class="gs-brand">QuietLightCraft</div>
+  <div class="gs-header">
+    <div class="gs-title">Gentle Soul</div>
+    <div class="gs-method">The 5-4-3-2-1 grounding method</div>
+    <div class="gs-sub">Take a breath. Check each thing as you notice it.</div>
+    <div class="gs-progress">
+      <div class="gs-dot" id="dot-0"></div>
+      <div class="gs-dot" id="dot-1"></div>
+      <div class="gs-dot" id="dot-2"></div>
+      <div class="gs-dot" id="dot-3"></div>
+      <div class="gs-dot" id="dot-4"></div>
+    </div>
+  </div>
+  <div class="gs-steps">
+    <div class="gs-step active" id="step-0">
+      <div class="gs-step-header"><div class="gs-number">5</div><div class="gs-step-title">5 things you can see</div></div>
+      <div class="gs-step-prompt">Look around slowly. Pick 5.</div>
+      <div class="gs-items" id="items-0"></div>
+    </div>
+    <div class="gs-step" id="step-1">
+      <div class="gs-step-header"><div class="gs-number">4</div><div class="gs-step-title">4 things you can touch</div></div>
+      <div class="gs-step-prompt">Feel textures around you. Pick 4.</div>
+      <div class="gs-items" id="items-1"></div>
+    </div>
+    <div class="gs-step" id="step-2">
+      <div class="gs-step-header"><div class="gs-number">3</div><div class="gs-step-title">3 things you can hear</div></div>
+      <div class="gs-step-prompt">Listen carefully. Pick 3.</div>
+      <div class="gs-items" id="items-2"></div>
+    </div>
+    <div class="gs-step" id="step-3">
+      <div class="gs-step-header"><div class="gs-number">2</div><div class="gs-step-title">2 things you can smell</div></div>
+      <div class="gs-step-prompt">Take a slow breath in. Pick 2.</div>
+      <div class="gs-items" id="items-3"></div>
+    </div>
+    <div class="gs-step" id="step-4" style="grid-column: 1 / -1;">
+      <div class="gs-step-header"><div class="gs-number">1</div><div class="gs-step-title">1 thing you can taste</div></div>
+      <div class="gs-step-prompt">Notice any taste in your mouth. Pick 1.</div>
+      <div class="gs-items" id="items-4"></div>
+    </div>
+  </div>
+  <div class="gs-garden">
+    <div class="gs-flowers" id="flowers">🌱</div>
+    <div class="gs-message" id="garden-msg">Your garden is waiting to bloom…</div>
+    <div class="gs-reset" onclick="resetAll()">Start again</div>
+  </div>
+</div>
+<script>
+  const steps = [
+    { count: 5, items: ["A colour", "A shape", "Something moving", "Something still", "A light source", "A shadow", "A texture", "A reflection", "Something small", "Something far away", "A window", "A plant"] },
+    { count: 4, items: ["The floor", "Your chair", "Your clothes", "Your hands", "Something warm", "Something cool", "Your face", "Your feet", "A wall", "Something soft", "Something hard", "Your hair"] },
+    { count: 3, items: ["My breathing", "Outside sounds", "A device humming", "Silence", "Voices", "Wind", "Music", "My heartbeat", "Footsteps", "Birds", "Traffic", "Rain"] },
+    { count: 2, items: ["Fresh air", "Something warm", "My skin", "Food nearby", "A cleaning scent", "Outdoors", "Coffee or tea", "Nothing — that's okay", "Something sweet", "Something earthy"] },
+    { count: 1, items: ["Nothing in particular", "Something sweet", "Something bitter", "Water", "Coffee / tea", "A recent meal", "Toothpaste", "Something salty"] }
+  ];
+  const gardens = ["🍃", "🍃🍃", "🍃🍃🌸", "🍃🍃🌸🌸", "🍃🍃🌸🌸🌸"];
+  const messages = [
+    "A first step. You're here.",
+    "You're grounding yourself. Keep going.",
+    "Halfway there. You're doing really well.",
+    "One more step. You're almost grounded.",
+    "You are present. That's everything right now."
+  ];
+  let stepChecked = [0,0,0,0,0];
+  let stepsComplete = [false,false,false,false,false];
+  function buildItems() {
+    steps.forEach((step, si) => {
+      const container = document.getElementById('items-' + si);
+      step.items.forEach(label => {
+        const item = document.createElement('div');
+        item.className = 'gs-item';
+        item.innerHTML = '<i class="ti ti-circle"></i>' + label;
+        item.onclick = () => toggleItem(item, si);
+        container.appendChild(item);
+      });
+    });
+  }
+  function toggleItem(el, si) {
+    if (el.classList.contains('checked')) {
+      el.classList.remove('checked');
+      el.querySelector('i').className = 'ti ti-circle';
+      stepChecked[si] = Math.max(0, stepChecked[si] - 1);
+      stepsComplete[si] = false;
+    } else {
+      if (stepChecked[si] >= steps[si].count) return;
+      el.classList.add('checked');
+      el.querySelector('i').className = 'ti ti-check';
+      stepChecked[si]++;
+    }
+    updateStep(si);
+  }
+  function updateStep(si) {
+    const step = document.getElementById('step-' + si);
+    const dot = document.getElementById('dot-' + si);
+    if (stepChecked[si] >= steps[si].count) {
+      step.classList.remove('active');
+      step.classList.add('done');
+      dot.classList.add('done');
+      stepsComplete[si] = true;
+      if (si < 4) document.getElementById('step-' + (si+1)).classList.add('active');
+    } else {
+      step.classList.remove('done');
+      step.classList.add('active');
+      dot.classList.remove('done');
+      stepsComplete[si] = false;
+    }
+    checkComplete();
+  }
+  function checkComplete() {
+    const doneCount = stepsComplete.filter(Boolean).length;
+    const flowers = document.getElementById('flowers');
+    const msg = document.getElementById('garden-msg');
+    if (doneCount === 0) {
+      flowers.textContent = '🌱';
+      msg.textContent = 'Your garden is waiting to bloom…';
+    } else {
+      flowers.textContent = gardens[doneCount - 1];
+      msg.textContent = messages[doneCount - 1];
+    }
+  }
+  function resetAll() {
+    stepChecked = [0,0,0,0,0];
+    stepsComplete = [false,false,false,false,false];
+    document.querySelectorAll('.gs-item').forEach(el => {
+      el.classList.remove('checked');
+      el.querySelector('i').className = 'ti ti-circle';
+    });
+    steps.forEach((_, si) => {
+      document.getElementById('step-' + si).classList.remove('done', 'active');
+      document.getElementById('dot-' + si).classList.remove('done');
+    });
+    document.getElementById('step-0').classList.add('active');
+    document.getElementById('flowers').textContent = '🌱';
+    document.getElementById('garden-msg').textContent = 'Your garden is waiting to bloom…';
+  }
+  buildItems();
+</script>
+</body>
+</html>
